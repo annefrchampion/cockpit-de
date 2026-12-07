@@ -1,8 +1,8 @@
 {
- "date": "2026-12-06 22:11:04",
+ "date": "2026-12-07 12:29:52",
  "total": 73,
- "ok": 71,
- "utiles": 42,
+ "ok": 70,
+ "utiles": 41,
  "inutiles": [
   "ATS lever Anne",
   "ATS recruitee Anne",
@@ -35,38 +35,44 @@
  ],
  "pannes": [
   {
-   "source": "LinkedIn V.I.E.",
-   "profil": "Anne",
-   "etat": "zero",
-   "detail": "0 vues, 1 requete(s)"
+   "source": "Business France (veille)",
+   "profil": "veille",
+   "etat": "absente",
+   "detail": "vue pour la derniere fois au scan du 2026-12-06"
   },
   {
-   "source": "LinkedIn alertes Achats",
+   "source": "Personio",
    "profil": "Anne",
    "etat": "zero",
-   "detail": "0 vues, 1 requete(s)"
+   "detail": "0 vues, 0 flux vivants"
+  },
+  {
+   "source": "Personio",
+   "profil": "Joffrey",
+   "etat": "zero",
+   "detail": "0 vues, 0 flux en cache"
   }
  ],
  "sources": [
   {
    "source": "ATS",
    "profil": "Anne",
-   "vues": 30302,
+   "vues": 34181,
    "retenues": 10,
    "duree_s": null,
    "etat": "ok",
-   "detail": "flux vivants {\"recruitee\":38,\"smartrecruiters\":46,\"greenhouse\":80,\"lever\":13,\"workday\":4,\"sitesCarriere\":20,\"dvinci\":137,\"join\":2222,\"softgarden\":47,\"successfactors\":59}",
+   "detail": "flux vivants {\"smartrecruiters\":48,\"recruitee\":40,\"greenhouse\":81,\"lever\":13,\"workday\":4,\"sitesCarriere\":20,\"dvinci\":137,\"join\":2423,\"softgarden\":47,\"successfactors\":59}",
    "gardees": 28
   },
   {
    "source": "ATS",
    "profil": "Joffrey",
-   "vues": 30302,
-   "retenues": 276,
+   "vues": 34181,
+   "retenues": 296,
    "duree_s": null,
    "etat": "ok",
-   "detail": "cache, 183 flux",
-   "gardees": 725
+   "detail": "cache, 188 flux",
+   "gardees": 766
   },
   {
    "source": "ATS dvinci",
@@ -82,21 +88,21 @@
   {
    "source": "ATS greenhouse",
    "profil": "Anne",
-   "vues": 80,
+   "vues": 81,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "80 flux vivants",
+   "detail": "81 flux vivants",
    "gardees": 4
   },
   {
    "source": "ATS join",
    "profil": "Anne",
-   "vues": 2222,
+   "vues": 2423,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "2222 flux vivants",
+   "detail": "2423 flux vivants",
    "gardees": 4
   },
   {
@@ -112,21 +118,21 @@
   {
    "source": "ATS recruitee",
    "profil": "Anne",
-   "vues": 38,
+   "vues": 40,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (38 vues)",
+   "detail": "0 offre gardee sur 5 scans (40 vues)",
    "gardees": 0
   },
   {
    "source": "ATS smartrecruiters",
    "profil": "Anne",
-   "vues": 46,
+   "vues": 48,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "46 flux vivants",
+   "detail": "48 flux vivants",
    "gardees": 4
   },
   {
@@ -163,9 +169,9 @@
   {
    "source": "Academic Work",
    "profil": "Joffrey",
-   "vues": 152,
+   "vues": 153,
    "retenues": 3,
-   "duree_s": 13,
+   "duree_s": 40,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 3
@@ -183,9 +189,9 @@
   {
    "source": "Adecco",
    "profil": "Joffrey",
-   "vues": 195,
+   "vues": 197,
    "retenues": 7,
-   "duree_s": 53,
+   "duree_s": 82,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 6
@@ -203,7 +209,7 @@
   {
    "source": "Amadeus Fire",
    "profil": "Joffrey",
-   "vues": 551,
+   "vues": 546,
    "retenues": 21,
    "duree_s": 58,
    "etat": "ok",
@@ -213,9 +219,9 @@
   {
    "source": "Arbeitsagentur",
    "profil": "Anne",
-   "vues": 675,
-   "retenues": 344,
-   "duree_s": 36,
+   "vues": 677,
+   "retenues": 351,
+   "duree_s": 47,
    "etat": "ok",
    "detail": "36 requete(s)",
    "gardees": 1
@@ -223,12 +229,12 @@
   {
    "source": "Arbeitsagentur",
    "profil": "Joffrey",
-   "vues": 1808,
+   "vues": 1809,
    "retenues": 286,
-   "duree_s": 39,
+   "duree_s": 51,
    "etat": "ok",
    "detail": "36 requete(s)",
-   "gardees": 313
+   "gardees": 319
   },
   {
    "source": "Bankpower",
@@ -245,7 +251,7 @@
    "profil": "Joffrey",
    "vues": 270,
    "retenues": 2,
-   "duree_s": 75,
+   "duree_s": 88,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 5
@@ -255,7 +261,7 @@
    "profil": "Anne",
    "vues": 67,
    "retenues": 1,
-   "duree_s": 1,
+   "duree_s": 2,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 1
@@ -273,31 +279,31 @@
   {
    "source": "Business France (veille)",
    "profil": "veille",
-   "vues": 67,
-   "retenues": 1,
+   "vues": null,
+   "retenues": null,
    "duree_s": null,
-   "etat": "ok",
-   "detail": "portail Business France",
+   "etat": "absente",
+   "detail": "vue pour la derniere fois au scan du 2026-12-06",
    "gardees": 1
   },
   {
    "source": "CCFA Jobboerse",
    "profil": "Anne",
-   "vues": 9,
+   "vues": 8,
    "retenues": 0,
-   "duree_s": 3,
+   "duree_s": 6,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (9 vues)",
+   "detail": "0 offre gardee sur 5 scans (8 vues)",
    "gardees": 0
   },
   {
    "source": "CCFA Jobboerse",
    "profil": "Joffrey",
-   "vues": 9,
+   "vues": 8,
    "retenues": 0,
-   "duree_s": 4,
+   "duree_s": 3,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (9 vues)",
+   "detail": "0 offre gardee sur 5 scans (8 vues)",
    "gardees": 0
   },
   {
@@ -305,7 +311,7 @@
    "profil": "Anne",
    "vues": 300,
    "retenues": 0,
-   "duree_s": 52,
+   "duree_s": 51,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (300 vues)",
    "gardees": 0
@@ -314,8 +320,8 @@
    "source": "Connexion-Emploi",
    "profil": "Joffrey",
    "vues": 300,
-   "retenues": 14,
-   "duree_s": 52,
+   "retenues": 16,
+   "duree_s": 57,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 24
@@ -333,9 +339,9 @@
   {
    "source": "DIS AG",
    "profil": "Joffrey",
-   "vues": 376,
+   "vues": 374,
    "retenues": 33,
-   "duree_s": 133,
+   "duree_s": 144,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 22
@@ -353,21 +359,21 @@
   {
    "source": "EURES",
    "profil": "Joffrey",
-   "vues": 1009,
-   "retenues": 427,
-   "duree_s": 164,
+   "vues": 1008,
+   "retenues": 425,
+   "duree_s": 229,
    "etat": "ok",
    "detail": "21 requete(s)",
-   "gardees": 247
+   "gardees": 246
   },
   {
    "source": "Engagement Jeunes",
    "profil": "Anne",
-   "vues": 67,
+   "vues": 65,
    "retenues": 1,
-   "duree_s": 46,
+   "duree_s": 45,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (67 vues)",
+   "detail": "0 offre gardee sur 5 scans (65 vues)",
    "gardees": 0
   },
   {
@@ -393,18 +399,18 @@
   {
    "source": "Hays",
    "profil": "Joffrey",
-   "vues": 752,
-   "retenues": 11,
-   "duree_s": 405,
+   "vues": 753,
+   "retenues": 12,
+   "duree_s": 632,
    "etat": "ok",
    "detail": "1 requete(s)",
-   "gardees": 9
+   "gardees": 10
   },
   {
    "source": "HeyJobs",
    "profil": "Anne",
-   "vues": 4725,
-   "retenues": 360,
+   "vues": 4723,
+   "retenues": 359,
    "duree_s": 200,
    "etat": "ok",
    "detail": "76 requete(s)",
@@ -413,12 +419,12 @@
   {
    "source": "HeyJobs",
    "profil": "Joffrey",
-   "vues": 4352,
-   "retenues": 208,
-   "duree_s": 182,
+   "vues": 4348,
+   "retenues": 207,
+   "duree_s": 181,
    "etat": "ok",
    "detail": "66 requete(s)",
-   "gardees": 420
+   "gardees": 422
   },
   {
    "source": "Hofmann Personal",
@@ -435,7 +441,7 @@
    "profil": "Joffrey",
    "vues": 216,
    "retenues": 2,
-   "duree_s": 8,
+   "duree_s": 9,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 2
@@ -503,31 +509,31 @@
   {
    "source": "LinkedIn",
    "profil": "Anne",
-   "vues": 910,
-   "retenues": 307,
-   "duree_s": 2453,
+   "vues": 880,
+   "retenues": 276,
+   "duree_s": 2372,
    "etat": "ok",
    "detail": "32 requete(s)",
-   "gardees": 60
+   "gardees": 56
   },
   {
    "source": "LinkedIn",
    "profil": "Joffrey",
-   "vues": 460,
-   "retenues": 117,
-   "duree_s": 1094,
+   "vues": 410,
+   "retenues": 107,
+   "duree_s": 1318,
    "etat": "ok",
    "detail": "16 requete(s)",
-   "gardees": 324
+   "gardees": 328
   },
   {
    "source": "LinkedIn V.I.E.",
    "profil": "Anne",
-   "vues": 0,
-   "retenues": 0,
+   "vues": 20,
+   "retenues": 3,
    "duree_s": 1,
-   "etat": "zero",
-   "detail": "0 vues, 1 requete(s)",
+   "etat": "ok",
+   "detail": "1 requete(s)",
    "gardees": 4
   },
   {
@@ -543,12 +549,12 @@
   {
    "source": "LinkedIn alertes Achats",
    "profil": "Anne",
-   "vues": 0,
-   "retenues": 0,
+   "vues": 108,
+   "retenues": 50,
    "duree_s": 1,
-   "etat": "zero",
-   "detail": "0 vues, 1 requete(s)",
-   "gardees": 24
+   "etat": "ok",
+   "detail": "1 requete(s)",
+   "gardees": 32
   },
   {
    "source": "LinkedIn alertes Achats",
@@ -573,9 +579,9 @@
   {
    "source": "Michael Page",
    "profil": "Joffrey",
-   "vues": 562,
-   "retenues": 45,
-   "duree_s": 50,
+   "vues": 557,
+   "retenues": 44,
+   "duree_s": 52,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 20
@@ -583,39 +589,39 @@
   {
    "source": "Personio",
    "profil": "Anne",
-   "vues": 234,
+   "vues": 0,
    "retenues": 0,
    "duree_s": null,
-   "etat": "ok",
-   "detail": "17 flux vivants",
+   "etat": "zero",
+   "detail": "0 vues, 0 flux vivants",
    "gardees": 4
   },
   {
    "source": "Personio",
    "profil": "Joffrey",
-   "vues": 234,
+   "vues": 0,
+   "retenues": 0,
+   "duree_s": null,
+   "etat": "zero",
+   "detail": "0 vues, 0 flux en cache",
+   "gardees": 83
+  },
+  {
+   "source": "Randstad",
+   "profil": "Anne",
+   "vues": 0,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "ecartee",
+   "detail": "ecartee du profil Anne",
+   "gardees": 0
+  },
+  {
+   "source": "Randstad",
+   "profil": "Joffrey",
+   "vues": 560,
    "retenues": 5,
-   "duree_s": null,
-   "etat": "ok",
-   "detail": "17 flux en cache",
-   "gardees": 88
-  },
-  {
-   "source": "Randstad",
-   "profil": "Anne",
-   "vues": 0,
-   "retenues": null,
-   "duree_s": null,
-   "etat": "ecartee",
-   "detail": "ecartee du profil Anne",
-   "gardees": 0
-  },
-  {
-   "source": "Randstad",
-   "profil": "Joffrey",
-   "vues": 563,
-   "retenues": 6,
-   "duree_s": 49,
+   "duree_s": 47,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 4
@@ -633,17 +639,17 @@
   {
    "source": "Robert Half",
    "profil": "Joffrey",
-   "vues": 113,
+   "vues": 112,
    "retenues": 2,
-   "duree_s": 58,
+   "duree_s": 59,
    "etat": "ok",
    "detail": "1 requete(s)",
-   "gardees": 4
+   "gardees": 2
   },
   {
    "source": "Site carriere Allianz",
    "profil": "Anne",
-   "vues": 240,
+   "vues": 238,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
@@ -653,11 +659,11 @@
   {
    "source": "Site carriere Alstom",
    "profil": "Anne",
-   "vues": 28,
+   "vues": 24,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (28 vues)",
+   "detail": "0 offre gardee sur 5 scans (24 vues)",
    "gardees": 0
   },
   {
@@ -673,31 +679,31 @@
   {
    "source": "Site carriere BNP Paribas",
    "profil": "Anne",
-   "vues": 113,
+   "vues": 111,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (113 vues)",
+   "detail": "0 offre gardee sur 5 scans (111 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Bosch",
    "profil": "Anne",
-   "vues": 793,
+   "vues": 794,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (793 vues)",
+   "detail": "0 offre gardee sur 5 scans (794 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Diehl",
    "profil": "Anne",
-   "vues": 488,
+   "vues": 486,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (488 vues)",
+   "detail": "0 offre gardee sur 5 scans (486 vues)",
    "gardees": 0
   },
   {
@@ -713,7 +719,7 @@
   {
    "source": "Site carriere Hensoldt",
    "profil": "Anne",
-   "vues": 461,
+   "vues": 457,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
@@ -723,27 +729,27 @@
   {
    "source": "Site carriere KNDS",
    "profil": "Anne",
-   "vues": 266,
+   "vues": 283,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (266 vues)",
+   "detail": "0 offre gardee sur 5 scans (283 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Munich Re",
    "profil": "Anne",
-   "vues": 1454,
+   "vues": 1451,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (1454 vues)",
+   "detail": "0 offre gardee sur 5 scans (1451 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Nordex",
    "profil": "Anne",
-   "vues": 157,
+   "vues": 156,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
@@ -753,11 +759,11 @@
   {
    "source": "Site carriere Rheinmetall",
    "profil": "Anne",
-   "vues": 1090,
+   "vues": 1078,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (1090 vues)",
+   "detail": "0 offre gardee sur 5 scans (1078 vues)",
    "gardees": 0
   },
   {
@@ -783,27 +789,27 @@
   {
    "source": "Site carriere Siemens",
    "profil": "Anne",
-   "vues": 384,
+   "vues": 380,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (384 vues)",
+   "detail": "0 offre gardee sur 5 scans (380 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Siemens Energy",
    "profil": "Anne",
-   "vues": 248,
+   "vues": 249,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (248 vues)",
+   "detail": "0 offre gardee sur 5 scans (249 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Societe Generale",
    "profil": "Anne",
-   "vues": 37,
+   "vues": 38,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
@@ -813,72 +819,72 @@
   {
    "source": "Site carriere TotalEnergies",
    "profil": "Anne",
-   "vues": 39,
+   "vues": 37,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (39 vues)",
+   "detail": "0 offre gardee sur 5 scans (37 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Transdev",
    "profil": "Anne",
-   "vues": 138,
+   "vues": 140,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (138 vues)",
+   "detail": "0 offre gardee sur 5 scans (140 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere UniCredit",
    "profil": "Anne",
-   "vues": 121,
+   "vues": 118,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (121 vues)",
+   "detail": "0 offre gardee sur 5 scans (118 vues)",
    "gardees": 0
   },
   {
    "source": "StepStone",
    "profil": "Anne",
-   "vues": 1850,
-   "retenues": 243,
-   "duree_s": 1080,
+   "vues": 1900,
+   "retenues": 246,
+   "duree_s": 1181,
    "etat": "ok",
    "detail": "76 requete(s)",
-   "gardees": 8
+   "gardees": 7
   },
   {
    "source": "StepStone",
    "profil": "Joffrey",
-   "vues": 1600,
-   "retenues": 245,
-   "duree_s": 896,
+   "vues": 1650,
+   "retenues": 246,
+   "duree_s": 1105,
    "etat": "ok",
    "detail": "66 requete(s)",
-   "gardees": 351
+   "gardees": 343
   },
   {
    "source": "Welcome to the Jungle",
    "profil": "Anne",
-   "vues": 1097,
+   "vues": 1100,
    "retenues": 0,
    "duree_s": 5,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (1097 vues)",
+   "detail": "0 offre gardee sur 5 scans (1100 vues)",
    "gardees": 0
   },
   {
    "source": "Welcome to the Jungle",
    "profil": "Joffrey",
-   "vues": 1097,
+   "vues": 1100,
    "retenues": 81,
-   "duree_s": 5,
+   "duree_s": 4,
    "etat": "ok",
    "detail": "1 requete(s)",
-   "gardees": 93
+   "gardees": 94
   },
   {
    "source": "WorkSmart",
@@ -903,11 +909,11 @@
   {
    "source": "Workday Airbus",
    "profil": "Anne",
-   "vues": 454,
+   "vues": 445,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "50 fiches lues",
+   "detail": "49 fiches lues",
    "gardees": 6
   },
   {
@@ -923,62 +929,62 @@
   {
    "source": "Workday Thales",
    "profil": "Anne",
-   "vues": 106,
+   "vues": 104,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (106 vues)",
+   "detail": "0 offre gardee sur 5 scans (104 vues)",
    "gardees": 0
   },
   {
    "source": "Workday Valeo",
    "profil": "Anne",
-   "vues": 41,
+   "vues": 42,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (41 vues)",
+   "detail": "0 offre gardee sur 5 scans (42 vues)",
    "gardees": 0
   },
   {
    "source": "XING",
    "profil": "Anne",
-   "vues": 1538,
-   "retenues": 338,
-   "duree_s": 765,
+   "vues": 1478,
+   "retenues": 307,
+   "duree_s": 891,
    "etat": "ok",
    "detail": "76 requete(s)",
-   "gardees": 8
+   "gardees": 9
   },
   {
    "source": "XING",
    "profil": "Joffrey",
-   "vues": 1264,
-   "retenues": 218,
-   "duree_s": 642,
+   "vues": 1243,
+   "retenues": 219,
+   "duree_s": 824,
    "etat": "ok",
    "detail": "66 requete(s)",
-   "gardees": 316
+   "gardees": 312
   },
   {
    "source": "englishjobs.de",
    "profil": "Anne",
-   "vues": 756,
+   "vues": 797,
    "retenues": 4,
-   "duree_s": 189,
+   "duree_s": 270,
    "etat": "ok",
    "detail": "4 requete(s)",
-   "gardees": 30
+   "gardees": 32
   },
   {
    "source": "englishjobs.de",
    "profil": "Joffrey",
    "vues": 398,
-   "retenues": 4,
-   "duree_s": 94,
+   "retenues": 5,
+   "duree_s": 111,
    "etat": "ok",
    "detail": "2 requete(s)",
-   "gardees": 66
+   "gardees": 69
   }
  ]
 }
