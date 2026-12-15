@@ -1,30 +1,30 @@
 <!doctype html>
-<html lang="fr">
+<html lang="fr" class="solo">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Cockpit Allemagne</title>
-<meta name="description" content="Recherche d emploi Anne et Joffrey, quatre bassins allemands. Offres, tri, candidatures, taches.">
+<title>Cockpit Berlin</title>
+<meta name="description" content="Recherche d'emploi à Berlin. Offres, tri, candidatures, tâches.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="app.css?v=20261109b">
+<link rel="stylesheet" href="app.css?v=20261215">
 </head>
 <body>
 <div class="app">
 
 <header class="top">
   <div class="brand">
-    <div class="logo">AJ</div>
+    <div class="logo">AF</div>
     <div style="min-width:0">
-      <h1>Cockpit Allemagne</h1>
+      <h1>Cockpit Berlin</h1>
       <div class="scan" id="scan-meta">chargement des offres</div>
     </div>
   </div>
   <div class="moi">
-    <span class="moi-lbl">Je suis</span>
-    <div class="seg seg-moi" id="seg-moi">
+    <span class="moi-lbl qui-choix">Je suis</span>
+    <div class="seg seg-moi qui-choix" id="seg-moi">
       <button data-moi="Anne" aria-pressed="false">Anne</button>
       <button data-moi="Joffrey" aria-pressed="false">Joffrey</button>
     </div>
@@ -96,18 +96,12 @@
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <input type="search" id="q" placeholder="Entreprise, poste, ville, note..." autocomplete="off">
       </div>
-      <div class="seg" data-groupe="qui">
+      <div class="seg qui-choix" data-groupe="qui">
         <button data-val="tous" aria-pressed="true">Les deux</button>
         <button data-val="Anne" aria-pressed="false">Anne</button>
         <button data-val="Joffrey" aria-pressed="false">Joffrey</button>
       </div>
-      <div class="seg" data-groupe="hub">
-        <button data-val="tous" aria-pressed="true">Toutes villes</button>
-        <button data-val="Munich" aria-pressed="false">Munich</button>
-        <button data-val="Francfort" aria-pressed="false">Francfort</button>
-        <button data-val="Berlin" aria-pressed="false">Berlin</button>
-        <button data-val="Hamburg" aria-pressed="false">Hambourg</button>
-      </div>
+      <div class="seg" data-groupe="hub" id="seg-hub"></div>
       <div class="seg" data-groupe="contrat">
         <button data-val="tous" aria-pressed="true">Tout contrat</button>
         <button data-val="VIE" aria-pressed="false">VIE</button>
@@ -125,7 +119,7 @@
       <input name="url" type="url" placeholder="Lien de l annonce" autocomplete="off">
       <input name="ville" placeholder="Ville" autocomplete="off">
       <select name="contrat"><option value="">Contrat</option><option>VIE</option><option>CDD</option><option>CDI</option><option>Interim</option></select>
-      <select name="qui"><option>Anne</option><option>Joffrey</option></select>
+      <select name="qui" class="qui-choix"><option>Anne</option><option>Joffrey</option></select>
       <p class="ajout-aide">Interessant = Claude lit l annonce et prepare le dossier (offre d Anne). Sans lien, il te demande l annonce dans la note de l offre.</p>
       <div class="ajout-actions"><button class="btn plein" type="submit">Ajouter dans Interessant</button><button class="btn" type="button" id="ajout-annuler">Annuler</button></div>
     </form>
@@ -134,8 +128,8 @@
       <span class="n-sel" id="n-sel">0 selectionnee</span>
       <label for="sel-statut">Etape</label>
       <select id="sel-statut"><option value="">changer pour...</option></select>
-      <label for="sel-qui">Pour</label>
-      <select id="sel-qui"><option value="">affecter a...</option><option>Anne</option><option>Joffrey</option></select>
+      <label for="sel-qui" class="qui-choix">Pour</label>
+      <select id="sel-qui" class="qui-choix"><option value="">affecter a...</option><option>Anne</option><option>Joffrey</option></select>
       <button class="btn" id="sel-tout">Tout selectionner</button>
       <button class="btn" id="sel-rien">Annuler</button>
     </div>
@@ -177,7 +171,7 @@
       <div id="sources"><p>sante des sources pas encore publiee</p></div>
       <p style="margin-top:10px">Ajoutees le 05/11 au soir, lues des le scan du 06/11 : Welcome to the Jungle (1 113 offres en Allemagne au test, dont les V.I.E.), HeyJobs (API, 600 offres par profil, surtout en allemand), CCFA (mince), et quatre familles d ATS en HTTP pur : SAP SuccessFactors (69 sites carriere de grands groupes : BMW, BASF, Bayer, adidas, ZF, Fraport, DKB, Arthrex...), join.com (37 000 postes de PME et start-up, lus par tranches de 1 500 par jour, les plus recents d abord), Softgarden (59 entreprises), d.vinci (32 entreprises). Abandonnees, mur anti-robot ou page sans HTML : Monster, Glassdoor, JobTeaser, Onlyfy. kimeta livre mais inactif (son robots.txt interdit la recherche, ses annonces renvoient vers StepStone). Indeed retire.</p>
       <div class="cmd-wrap"><table class="cmd-table"><thead><tr><th>Skill</th><th>Ce que ca fait</th><th>Quand</th></tr></thead><tbody>
-        <tr><td class="cmd-cell"><code>/vie-goal</code></td><td>Lance le scan complet Anne + Joffrey, attend la fin, rebuild le cockpit et le publie. Un seul /goal = tout tourne sans interruption.</td><td class="quand">A la demande, le scan tourne seul chaque jour</td></tr>
+        <tr><td class="cmd-cell"><code>/vie-goal</code></td><td>Lance le scan complet, attend la fin, reconstruit le cockpit et le publie. Un seul /goal = tout tourne sans interruption.</td><td class="quand">À la demande, le scan tourne seul chaque jour</td></tr>
       </tbody></table></div>
     </div>
 
@@ -221,7 +215,7 @@
         <tr><td class="cmd-cell"><code>/vie-prep</code></td><td>Preparation entretien en 10 minutes : scrape le rapport annuel, les news, l organigramme achats, prepare les reponses STAR et les 5 questions a poser.</td><td class="quand">Entretien programme</td></tr>
         <tr><td class="cmd-cell"><code>/vie-status</code></td><td>Pulse hebdomadaire : lit le tracker + cockpit + rapports de scan, affiche les KPIs (candidatures, pipeline, taux conversion, outreach).</td><td class="quand">Point hebdo</td></tr>
         <tr><td class="cmd-cell"><code>/vie-allemagne</code></td><td>Projet VIE et recherche CDI en Allemagne. Messages LinkedIn, LM.</td><td class="quand">Pilotage general</td></tr>
-        <tr><td class="cmd-cell"><code>/vie-goal</code></td><td>Lance le scan complet Anne + Joffrey, attend la fin, rebuild le cockpit et le publie. Un seul /goal = tout tourne sans interruption. NE PAS invoquer sur candidature, outreach, relance.</td><td class="quand">Scan complet</td></tr>
+        <tr><td class="cmd-cell"><code>/vie-goal</code></td><td>Lance le scan complet, attend la fin, reconstruit le cockpit et le publie. Un seul /goal = tout tourne sans interruption. Ne pas invoquer sur candidature, outreach, relance.</td><td class="quand">Scan complet</td></tr>
       </tbody></table></div>
     </div>
 
@@ -233,13 +227,13 @@
 </main>
 
 <footer>
-  Quatre bassins : Munich, Francfort, Berlin, Hambourg, et tout ce qui tient en 45 minutes de trajet. Une annonce entierement en allemand est ecartee pour Anne, gardee pour Joffrey. Une exigence d allemand natif ecarte pour les deux. En droit allemand une annonce muette sur la duree est un CDI.<br>
+  Berlin et tout ce qui tient en 45 minutes de trajet, plus le télétravail depuis l'Allemagne. Le V.I.E. passe toujours en premier. Une annonce entièrement en allemand est écartée, sauf un V.I.E. En droit allemand une annonce muette sur la durée est un CDI. Tes candidatures déjà parties dans d'autres villes restent suivies (filtre « Ailleurs »).<br>
   <span id="pied-sync"></span>
 </footer>
 
 </div>
 <div class="flash" id="flash"></div>
 <script src="config.js?v=20261110"></script>
-<script src="app.js?v=20261126"></script>
+<script src="app.js?v=20261215"></script>
 </body>
 </html>

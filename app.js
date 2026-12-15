@@ -63,7 +63,12 @@ var ET_ENSUITE = {
   'Lien mort': 'rien de plus.',
 };
 var TEINTES = ['#C2540A', '#0B7285', '#3A5BC7', '#15803D', '#8E44AD', '#B0306A'];
-var HUBS_CIBLES = ['munich', 'francfort', 'berlin', 'hamburg'];
+// 15/12 (Anne : « recalibrer le cockpit uniquement pour moi et se baser sur Berlin ») : build_data.py écrit dans meta.json les profils
+// actifs et les villes (scanner/perimetre.json). Une seule personne : plus de « Je suis », plus de filtre ni de colonne pour l'autre.
+var LIB_VILLE = { Hamburg: 'Hambourg' };
+function seule() { var p = (DATA.meta && DATA.meta.profils) || ['Anne']; return p.length === 1 ? p[0] : ''; }
+function villes() { return (DATA.meta && DATA.meta.villes) || ['Berlin']; }
+function horsVilles(o) { return o.hub !== 'Remote' && villes().indexOf(o.hub) === -1; }
 
 var K = { ui: 'ck-ui-v3', moi: 'ck-moi', theme: 'ck-theme', pending: 'ck-pending-v1',
   cache: 'ck-sheet-v1', visite: 'ck-visite' };
@@ -234,6 +239,16 @@ function appliquerMoi(nom, bascule) {
   if (bascule) filtres.qui = MOI || 'tous';
 }
 
+// Une personne active : elle est choisie d'office. Les boutons de villes suivent meta.villes ; « Ailleurs » = ses candidatures déjà
+// parties dans d'autres villes. Un filtre gardé par le navigateur et disparu de la page revient à « tous » : sinon l'écran serait vide.
+function appliquerPerimetre() {
+  document.documentElement.classList.toggle('solo', !!seule());
+  if (seule()) appliquerMoi(seule(), true);
+  var choix = [['tous', 'Toutes villes']].concat(villes().map(function (v) { return [v, LIB_VILLE[v] || v]; }), [['Remote', 'Télétravail'], ['ailleurs', 'Ailleurs']]);
+  $('seg-hub').innerHTML = choix.map(function (c) { return '<button data-val="' + esc(c[0]) + '" aria-pressed="false">' + esc(c[1]) + '</button>'; }).join('');
+  if (!choix.some(function (c) { return c[0] === filtres.hub; })) filtres.hub = 'tous';
+}
+
 // --------------------------------------------------------------- fusion
 function decisionDe(id) { return PENDING.statuts[id] || SHEET.statuts[id] || DATA.seed.offres[id] || null; }
 
@@ -264,6 +279,7 @@ function fusionner() {
     if (vus[id]) return;
     var d = decisionDe(id);
     if (!d || !d.statut || d.statut === 'A traiter') return;
+    if (seule() && (d.qui || 'Anne') !== seule()) return;  // 15/12 : les décisions de Joffrey restent dans la feuille, plus à l'écran
     var manuel = d.source === 'ajout manuel';
     OFFRES.push({ id: id, qui: d.qui || 'Anne', entreprise: d.entreprise || '', poste: d.poste || '',
       url: d.url || '', ville: d.ville || '', hub: d.hub || '', contratType: d.contratType || '',
@@ -527,7 +543,8 @@ function colonneDe(o) {
 function passeQui(o) { return filtres.qui === 'tous' || o.qui === filtres.qui; }
 function passe(o) {
   if (!passeQui(o)) return false;
-  if (filtres.hub !== 'tous' && (o.hub || '').toLowerCase().indexOf(filtres.hub.toLowerCase()) === -1) return false;
+  if (filtres.hub === 'ailleurs') { if (!horsVilles(o)) return false; }
+  else if (filtres.hub !== 'tous' && (o.hub || '').toLowerCase().indexOf(filtres.hub.toLowerCase()) === -1) return false;
   if (filtres.contrat !== 'tous') {
     if (filtres.contrat === 'VIE proposable') { if (!o.vieProposable) return false; }
     else if (o.vieProposable) return false;
@@ -627,7 +644,8 @@ function chipsDe(o, complet) {
   else if (o.etatLien === 'vivante') c += '<span class="chip ok" title="verifie le ' + esc(o.verifieLe || '') + '">en ligne</span>';
   if (o.langue === 'de' || o.langue === 'de-mais-en') c += '<span class="chip de">annonce en allemand</span>';
   else if (o.langue === 'de-a-confirmer') c += '<span class="chip de" title="Niveau demande au-dessus de B2, ou place de l allemand ambigue : a confirmer avant de postuler.">allemand a confirmer</span>';
-  if (o.disparue) c += '<span class="chip">annonce retiree</span>';
+  // 15/12 : une candidature d'une autre ville sort du scan parce que la ville en est sortie, pas parce que l'annonce est fermée.
+  if (o.disparue) c += '<span class="chip">' + (horsVilles(o) ? 'autre ville, suivie' : 'annonce retiree') + '</span>';
   if (o.manuel) c += '<span class="chip ok" title="Piste entree a la main, hors scanner">ajoutee a la main</span>';
   if (o.adjacent) c += '<span class="chip relance" title="Titre hors achats purs : supply chain, contrats, projet, qualite, methodes, produit.">achats elargi</span>';
   if (o.corpsNonLu) c += '<span class="chip relance" title="Le scanner n a pas pu lire la description. A lire en entier avant de postuler.">annonce non lue</span>';
@@ -678,7 +696,7 @@ function carte(o, sansPick) {
     html += '<div class="detail">'
       + '<div class="actions">' + acts + '</div>'
       + '<div class="rangee"><label>Etape</label><select class="f-statut" data-id="' + esc(o.id) + '">' + opts + '</select>'
-      + '<label style="margin-left:6px">Pour</label><select class="f-qui" data-id="' + esc(o.id) + '">' + quiOpts + '</select></div>'
+      + (seule() ? '' : '<label style="margin-left:6px">Pour</label><select class="f-qui" data-id="' + esc(o.id) + '">' + quiOpts + '</select>') + '</div>'
       + (o.qui === 'Anne' ? '<div class="ensuite"><b>Et ensuite :</b> ' + (ET_ENSUITE[o.statut] || ET_ENSUITE['A traiter']) + '</div>' : '')
       + exig + blocJoffrey(o)
       + (o.vie ? '<div class="moteur" style="font-size:12.5px;line-height:1.55;margin:8px 0;padding:8px 10px;border-radius:8px;background:rgba(127,127,127,.10)">'
@@ -811,8 +829,8 @@ function blocLinkedin() {
   return '<section class="bloc bleu"><h3>LinkedIn, lu pour toi <span class="sous">notifications, vues du profil, alertes et recherche V.I.E. : lecture du ' + esc(lu) + '</span></h3>'
     + '<div class="journal">' + lignes + '</div>'
     + (vues.length ? '<p class="li-vues">Vues du profil (90 jours) : ' + esc(vues.join(' ; ')) + (l.recherches ? ' ; ' + esc(String(l.recherches)) + ' apparitions dans les recherches cette semaine' : '') + '</p>' : '')
-    + '<p class="li-vues"><b>' + (l.nb_alertes || 0) + '</b> offres derriere tes alertes Achats et <b>' + (l.nb_vie || 0) + '</b> offres V.I.E. en Allemagne passent par les filtres du scan, celles qui restent arrivent dans Trier.</p>'
-    + (vie ? '<details class="t-finies"><summary>Les ' + (l.vie || []).length + ' offres V.I.E. en Allemagne vues sur LinkedIn</summary><div class="journal">' + vie + '</div></details>' : '')
+    + '<p class="li-vues"><b>' + (l.nb_alertes || 0) + '</b> offres derriere tes alertes Achats et <b>' + (l.nb_vie || 0) + '</b> offres V.I.E. en Allemagne passent par les filtres du scan, celles qui restent arrivent dans Trier. V.I.E. dans tes villes : <b>' + (l.vie || []).length + '</b>.</p>'
+    + (vie ? '<details class="t-finies"><summary>V.I.E. vus sur LinkedIn dans tes villes (' + (l.vie || []).length + ')</summary><div class="journal">' + vie + '</div></details>' : '')
     + '</section>';
 }
 function blocJournal() {
@@ -888,7 +906,7 @@ function rendreTrier() {
   if (!o) {
     triId = null;
     zone.innerHTML = '<div class="tri-fini"><div class="tri-fini-ico">&#10003;</div><h3>File vide</h3>'
-      + '<p>Plus rien a juger' + (filtres.qui === 'tous' ? '' : ' pour ' + esc(filtres.qui))
+      + '<p>Plus rien a juger' + (filtres.qui === 'tous' || seule() ? '' : ' pour ' + esc(filtres.qui))
       + '. Les offres jugees sont dans l onglet Offres, le prochain scan remplira celle-ci.</p></div>';
     return;
   }
@@ -910,7 +928,7 @@ function rendreTrier() {
     + '<article class="tri-carte" data-id="' + esc(o.id) + '"><div class="tri-haut">'
     + '<div class="mono-av grand" style="background:' + mg.col + '">' + esc(mg.txt) + '</div>'
     + '<div class="tri-titres"><div class="tri-ent">' + esc(o.entreprise || 'Entreprise inconnue')
-    + '<span class="' + (o.qui === 'Anne' ? 'qui-a' : 'qui-j') + '">' + esc(o.qui) + '</span></div>'
+    + (seule() ? '' : '<span class="' + (o.qui === 'Anne' ? 'qui-a' : 'qui-j') + '">' + esc(o.qui) + '</span>') + '</div>'
     + '<h2>' + esc(o.poste) + '</h2><div class="tri-lieu">' + esc(o.ville || '')
     + (dateLisible(o.date) ? ' &middot; publiee le ' + dateLisible(o.date) : '')
     + (o.sources && o.sources.length ? ' &middot; ' + esc(o.sources.join(', ')) : '') + '</div></div></div>'
@@ -987,7 +1005,7 @@ function rendreOffres() {
     seg.style.flexGrow = parCol[c.cle]; seg.style.display = parCol[c.cle] ? '' : 'none'; seg.title = c.nom + ' : ' + parCol[c.cle];
     $('leg-' + c.cle).textContent = parCol[c.cle];
   });
-  $('rail-total').textContent = pluriel(total, 'offre') + (filtres.qui === 'tous' ? '' : ' pour ' + filtres.qui);
+  $('rail-total').textContent = pluriel(total, 'offre') + (filtres.qui === 'tous' || seule() ? '' : ' pour ' + filtres.qui);
 
   var picker = '<div class="seg">' + COLONNES.map(function (c) {
     var n = vis.filter(function (o) { return colonneDe(o) === c.cle; }).length;
@@ -1259,6 +1277,7 @@ function chargerDonnees() {
   ]).then(function (r) {
     DATA.offres = r[0]; DATA.tachesSeed = r[1]; DATA.seed = r[2]; DATA.meta = r[3]; DATA.sante = r[4];
     if (!CFG.cle) { DATA.journal = r[5] || []; DATA.linkedin = r[6]; }  // 09/11 (audit) : avec la cle, ces blocs viennent de la feuille
+    appliquerPerimetre();
   });
 }
 // Liste des sources (05/11, Anne : « dresse la liste de tous les sites que tu scrappes pour la publier sur le cockpit »).
@@ -1287,7 +1306,7 @@ function rendreSources() {
   if (!el) return;
   if (!s || !s.sources || !s.sources.length) { el.innerHTML = '<p>sante des sources pas encore publiee</p>'; return; }
   var par = {};
-  s.sources.forEach(function (e) { (par[e.source] = par[e.source] || {})[e.profil] = e; });
+  s.sources.forEach(function (e) { if (!seule() || e.profil !== 'Joffrey') (par[e.source] = par[e.source] || {})[e.profil] = e; });
   var noms = Object.keys(par).sort(function (a, b) {
     var ia = ORDRE_SOURCES.indexOf(a), ib = ORDRE_SOURCES.indexOf(b);
     if (ia === -1) ia = 99; if (ib === -1) ib = 99;
@@ -1297,9 +1316,9 @@ function rendreSources() {
   function ligne(n) {
     var u = URL_SOURCE[n], p = par[n];
     return '<tr><td>' + (u ? '<a href="' + u + '" target="_blank" rel="noopener">' + esc(n) + '</a>' : esc(n)) + '</td>'
-      + celluleSource(p.Anne || p.veille) + celluleSource(p.Joffrey) + '</tr>';
+      + celluleSource(p.Anne || p.veille) + (seule() ? '' : celluleSource(p.Joffrey)) + '</tr>';
   }
-  var tete = '<thead><tr><th>Source</th><th>Anne (vues &rarr; retenues)</th><th>Joffrey (vues &rarr; retenues)</th></tr></thead>';
+  var tete = '<thead><tr><th>Source</th>' + (seule() ? '<th>Vues &rarr; retenues</th>' : '<th>Anne (vues &rarr; retenues)</th><th>Joffrey (vues &rarr; retenues)</th>') + '</tr></thead>';
   var principales = noms.filter(function (n) { return !estFlux(n); }), flux = noms.filter(estFlux);
   el.innerHTML = '<div class="cmd-wrap"><table class="cmd-table">' + tete + '<tbody>' + principales.map(ligne).join('') + '</tbody></table></div>'
     + (flux.length ? '<details style="margin-top:8px"><summary style="cursor:pointer;font-size:13px;color:var(--ink-2)">Flux ATS, Workday et sites carriere lus un par un (' + flux.length + ')</summary>'
@@ -1347,10 +1366,12 @@ function majScanMeta() {
   var m = DATA.meta || {};
   var nA = DATA.offres.filter(function (o) { return o.qui === 'Anne'; }).length;
   var nJ = DATA.offres.length - nA;
+  var nVilles = DATA.offres.filter(function (o) { return villes().indexOf(o.hub) !== -1; }).length;
+  var nLoin = DATA.offres.filter(function (o) { return o.hub === 'Remote'; }).length;
   // 09/11 (audit) : la date du scan, pas celle de la publication horaire, sinon un scan manque ne se voit pas.
   var dateScan = DATA.sante && DATA.sante.date ? String(DATA.sante.date).slice(0, 16).replace('T', ' ') : (m.genere || '?');
   $('scan-meta').innerHTML = 'dernier scan <span class="mono">' + esc(dateScan) + '</span>'
-    + ' &middot; Anne ' + nA + ', Joffrey ' + nJ + ' &middot; <b>' + nbNouveaux('nouveaux7j') + '</b> nouvelles sur 7 jours'
+    + ' &middot; ' + (seule() ? pluriel(nVilles, 'offre') + ' à ' + villes().map(function (v) { return LIB_VILLE[v] || v; }).join(', ') + (nLoin ? ', ' + nLoin + ' en télétravail' : '') : 'Anne ' + nA + ', Joffrey ' + nJ) + ' &middot; <b>' + nbNouveaux('nouveaux7j') + '</b> nouvelles sur 7 jours'
     + texteSante() + texteMoteur();
 }
 // Le cockpit vit : toutes les 5 minutes, page visible, si meta.publie a change les donnees du scan

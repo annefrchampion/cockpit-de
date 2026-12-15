@@ -538,3 +538,6 @@ details.t-finies .tache{opacity:.8}
 
 /* LinkedIn lu pour Anne (09/11) */
 .li-vues{font-size:12.5px;color:var(--ink-2);margin:8px 0 0;line-height:1.5}
+
+/* 15/12 : une seule personne active (meta.profils) : le choix « Je suis » et les filtres de personne disparaissent */
+.solo .qui-choix{display:none!important}
