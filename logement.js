@@ -92,7 +92,7 @@ const baisse = (a) => { const h = a.hp || [], n = h.length; return n > 1 && h[n 
 function dernierMot(a) { const b = CK.decouperNotes(a.nt).blocs; return b.length ? b[b.length - 1] : null; }
 function reponseDeClaude(a) { const b = dernierMot(a); return !!b && b.qui === 'Claude' && (LUES[a.k] || '') < b.date; }
 function prix(a) {
-  if (a.ch != null) return [eur(a.ch), a.cc === 'partie' ? (/chauffage/.test(a.inf || '') ? 'chauffage en plus' : 'une partie des charges') : 'charges comprises'];
+  if (a.ch != null) return [eur(a.ch), a.cf ? 'plus le chauffage' : a.cc === 'partie' ? 'une partie des charges' : 'charges comprises'];
   if (a.est != null) return ['≈ ' + eur(a.est), 'charges estimées'];
   return a.fr != null ? [eur(a.fr), { partie: 'une partie des charges', non: 'plus les charges' }[a.cc] || (a.r === 'B' ? 'sans les charges' : 'charges à demander')] : ['Prix à demander', ''];
 }
@@ -110,6 +110,7 @@ function puces(a) {
   if (a.an === 'oui') c += '<span class="chip ok" title="Enregistrement à la mairie possible à cette adresse">Anmeldung possible</span>';
   else if (a.an === 'non') c += '<span class="chip urgent">pas d’Anmeldung</span>';
   else if (a.r === 'A' && !a.man) c += '<span class="chip relance" title="À demander par écrit avant de payer">Anmeldung à demander</span>';
+  if (a.p && a.p < 2) c += '<span class="chip relance" title="' + String(a.p).replace('.', ',') + ' pièce : vérifier que la chambre est séparée">' + (a.p < 1.5 ? 'une seule pièce' : 'chambre séparée à vérifier') + '</span>';
   if (a.hb) c += '<span class="chip relance">hors de Berlin</span>';
   if (a.sc === 'oui') c += '<span class="chip relance">SCHUFA demandée</span>';
   if (a.aussi) c += '<span class="chip">aussi sur ' + esc(a.aussi.map((x) => x.s).join(', ')) + '</span>';
