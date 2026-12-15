@@ -838,7 +838,7 @@ function blocLinkedin() {
 function blocJournal() {
   var j = (DATA.journal || []).slice().reverse();
   var limite = Date.now() - 48 * 3600000;
-  j = j.filter(function (e) { return e && e.ts && new Date(String(e.ts).replace(' ', 'T')) >= limite; });
+  j = j.filter(function (e) { return e && e.ts && new Date(String(e.ts).replace(' ', 'T')) >= limite && !(seule() && /\(Joffrey : /.test(e.detail || '')); });
   var corps = j.length ? '<div class="journal">' + j.slice(0, 40).map(function (e) {
     return '<div class="j-ligne"><span class="mono j-ts">' + esc(String(e.ts).slice(5, 16).replace('T', ' ')) + '</span>'
       + '<span class="j-qui">' + esc(LIB_QUI[e.qui] || e.qui || '') + '</span>'

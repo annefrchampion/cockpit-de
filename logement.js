@@ -92,7 +92,7 @@ const baisse = (a) => { const h = a.hp || [], n = h.length; return n > 1 && h[n 
 function dernierMot(a) { const b = CK.decouperNotes(a.nt).blocs; return b.length ? b[b.length - 1] : null; }
 function reponseDeClaude(a) { const b = dernierMot(a); return !!b && b.qui === 'Claude' && (LUES[a.k] || '') < b.date; }
 function prix(a) {
-  if (a.ch != null) return [eur(a.ch), 'charges comprises'];
+  if (a.ch != null) return [eur(a.ch), a.cc === 'partie' ? (/chauffage/.test(a.inf || '') ? 'chauffage en plus' : 'une partie des charges') : 'charges comprises'];
   if (a.est != null) return ['≈ ' + eur(a.est), 'charges estimées'];
   return a.fr != null ? [eur(a.fr), { partie: 'une partie des charges', non: 'plus les charges' }[a.cc] || (a.r === 'B' ? 'sans les charges' : 'charges à demander')] : ['Prix à demander', ''];
 }
