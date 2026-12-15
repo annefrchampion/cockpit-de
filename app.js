@@ -213,7 +213,7 @@ function sauverUI() {
 function restaurerUI() {
   var u = lsGet(K.ui, null);
   if (!u || typeof u !== 'object') return;
-  if (['aujourdhui', 'trier', 'taches', 'offres', 'commandes'].indexOf(u.vue) !== -1) vue = u.vue;
+  if (['aujourdhui', 'trier', 'taches', 'offres', 'logement', 'commandes'].indexOf(u.vue) !== -1) vue = u.vue;
   if (u.filtres && typeof u.filtres === 'object') {
     ['q', 'qui', 'hub', 'contrat', 'col'].forEach(function (k) {
       if (typeof u.filtres[k] === 'string') filtres[k] = u.filtres[k];
@@ -278,7 +278,7 @@ function fusionner() {
   Object.keys(toutes).forEach(function (id) {
     if (vus[id]) return;
     var d = decisionDe(id);
-    if (!d || !d.statut || d.statut === 'A traiter') return;
+    if (!d || !d.statut || d.statut === 'A traiter' || d.qui === 'Logement') return;  // 15/12 : les appartements vivent dans logement.js
     if (seule() && (d.qui || 'Anne') !== seule()) return;  // 15/12 : les décisions de Joffrey restent dans la feuille, plus à l'écran
     var manuel = d.source === 'ajout manuel';
     OFFRES.push({ id: id, qui: d.qui || 'Anne', entreprise: d.entreprise || '', poste: d.poste || '',
@@ -463,7 +463,7 @@ function rafraichir(essai) {
     var empreinte = JSON.stringify([res.statuts, res.taches, res.blocs]), change = empreinte !== derniereFeuille;
     derniereFeuille = empreinte;
     (res.blocs || []).forEach(function (b) {
-      if (['journal', 'linkedin', 'prives'].indexOf(b.id) === -1) return;
+      if (['journal', 'linkedin', 'prives', 'logement'].indexOf(b.id) === -1) return;
       try { DATA[b.id] = JSON.parse(b.valeur); } catch (e) {}
     });
     var s = {}, t = {};
@@ -729,6 +729,7 @@ function jourEcheance(t) {
 function tacheActive(t) { return t.statut !== 'fait' && t.statut !== 'annule'; }
 function enRetard(t) { var j = jourEcheance(t); return tacheActive(t) && j !== null && j < 0; }
 function bientot(t) { var j = jourEcheance(t); return tacheActive(t) && j !== null && j >= 0 && j <= 7; }
+function horsLogement(t) { return t.cat !== 'logement'; }  // 15/12 : elles ont leur place dans l'espace Appartements, résumées dans Aujourd'hui
 
 function carteTache(t) {
   var j = jourEcheance(t), fini = !tacheActive(t);
@@ -744,7 +745,8 @@ function carteTache(t) {
     // Texte du moteur en lecture seule, fil des blocs, puis le champ de reponse pour Claude.
     var fil = filNotes(t.notes, 't-rep', t.id, 'Ta reponse pour Claude : modification, question, consigne. Il la lit avant d agir.');
     chips += fil.chip;
-    corps = fil.html + '<div class="t-aide">Cocher = Claude agit au prochain passage (chaque heure, 8h-19h). Ecris ici d abord s il y a quelque chose a changer.</div>';
+    corps = fil.html + '<div class="t-aide">' + (t.cat === 'logement' ? 'Cocher = fait. Ce que tu écris ici, Claude le lit et y répond au prochain passage (chaque heure, 8h-19h).'
+      : 'Cocher = Claude agit au prochain passage (chaque heure, 8h-19h). Ecris ici d abord s il y a quelque chose a changer.') + '</div>';
   } else {
     corps = '<textarea class="t-note" data-id="' + esc(t.id) + '" placeholder="note, avancement, ce que l autre doit savoir...">' + esc(t.notes || '') + '</textarea>';
   }
@@ -847,7 +849,7 @@ function blocJournal() {
 }
 function rendreAujourdhui() {
   var zone = $('vue-aujourdhui');
-  var retard = TACHES.filter(enRetard), proche = TACHES.filter(bientot);
+  var retard = TACHES.filter(enRetard).filter(horsLogement), proche = TACHES.filter(bientot).filter(horsLogement);
   var html = '';
   function bloc(titre, sous, contenu, classe) {
     return '<section class="bloc ' + (classe || '') + '"><h3>' + titre + ' <span class="sous">' + sous + '</span></h3>' + contenu + '</section>';
@@ -883,6 +885,7 @@ function rendreAujourdhui() {
           + '<div class="couple-j"><span class="qui-j">Joffrey</span>' + esc(j.poste.slice(0, 48)) + (e.Joffrey.length > 1 ? ' +' + (e.Joffrey.length - 1) : '') + '</div></div>';
       }).join('') + '</div>', 'violet');
   }
+  if (window.LOGEMENT) html += window.LOGEMENT.resume();
   html += bloc('En retard', pluriel(retard.length, 'tache'), retard.length ? retard.map(carteTache).join('') : '<div class="vide">Rien en retard.</div>', 'rouge');
   html += bloc('Cette semaine', pluriel(proche.length, 'echeance'), proche.length ? proche.map(carteTache).join('') : '<div class="vide">Aucune echeance dans les 7 jours.</div>', 'ambre');
   var urg = OFFRES.filter(function (o) { return expireBientot(o) && passeQui(o); }).sort(function (a, b) { return (b.score || 0) - (a.score || 0); });
@@ -1101,9 +1104,9 @@ function rendre() {
   if (!chargeOK) return;
   if (champActif()) { renduEnAttente = true; majBandeau(); return; }
   renduEnAttente = false;
-  ['aujourdhui', 'trier', 'taches', 'offres', 'commandes'].forEach(function (v) { $('vue-' + v).hidden = v !== vue; });
+  ['aujourdhui', 'trier', 'taches', 'offres', 'logement', 'commandes'].forEach(function (v) { $('vue-' + v).hidden = v !== vue; });
   document.querySelectorAll('.nav button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.vue === vue ? 'true' : 'false'); });
-  var nRetard = TACHES.filter(enRetard).length, nProche = TACHES.filter(bientot).length;
+  var nRetard = TACHES.filter(enRetard).filter(horsLogement).length, nProche = TACHES.filter(bientot).filter(horsLogement).length;
   var p = $('n-urgent');
   p.textContent = nRetard + nProche; p.hidden = !(nRetard + nProche); p.className = 'pastille' + (nRetard ? ' rouge' : '');
   $('n-taches').textContent = TACHES.filter(tacheActive).length;
@@ -1111,6 +1114,7 @@ function rendre() {
   majScanMeta();
   rendreSources();
   sauverUI();
+  if (window.LOGEMENT) window.LOGEMENT.rendre();
   rendreAujourdhui();
   rendreTrier();
   rendreTaches();
@@ -1379,6 +1383,7 @@ function majScanMeta() {
 // carte ouverte non plus. Le flash compte les offres absentes de la version precedente.
 function verifierFraicheur() {
   if (!chargeOK || document.visibilityState !== 'visible') return;
+  if (window.LOGEMENT) window.LOGEMENT.charger();
   // Un onglet reste ouvert des jours : quand une nouvelle version du cockpit est publiee, il se recharge seul, jamais pendant
   // qu Anne ecrit (ce qu elle tape est deja garde dans le navigateur).
   if (!champActif()) fetch('index.html?t=' + Date.now(), { cache: 'no-store' }).then(function (r) { return r.text(); }).then(function (h) {
@@ -1420,11 +1425,18 @@ function demarrer() {
     lsSet(K.visite, aujourdhui());
     if (API) rafraichir().then(function () { if (nbPending()) flush(); });
     else majBandeau();
+    if (window.LOGEMENT) window.LOGEMENT.charger();
   }).catch(function (err) {
     $('vue-aujourdhui').innerHTML = '<div class="bandeau stop"><span><b>Impossible de charger les offres.</b> '
       + esc(err.message) + '. Verifie que data/offres.json est publie.</span></div>';
   });
 }
+// Pont pour logement.js (15/12, espace Appartements) : la même file d'envoi, les mêmes fils de notes, les mêmes tâches.
+window.CK = { $: $, esc: esc, lsGet: lsGet, lsSet: lsSet, pluriel: pluriel, flash: flash, maintenant: maintenant, aujourdhui: aujourdhui, horodatage: horodatage,
+  decouperNotes: decouperNotes, filNotes: filNotes, blocAnne: blocAnne, baseDe: baseDe, carteTache: carteTache, creerTache: creerTache,
+  etat: function () { return { feuille: SHEET, attente: PENDING, donnees: DATA, taches: TACHES, moi: MOI, cle: TOKEN, vue: vue, pret: chargeOK }; },
+  poser: function (l) { PENDING.statuts[l.id] = l; lsSet(K.pending, PENDING); planifierFlush(); },
+  aller: function (v) { vue = v; rendre(); window.scrollTo({ top: 0 }); } };
 autoTestNotes();
 demarrer();
 })();
@@ -1437,7 +1449,7 @@ demarrer();
   document.addEventListener('keydown', function (e) { if (e.key === 'Tab' || e.key === 'Escape') geste = Date.now(); }, true);
   document.addEventListener('focusout', function (e) {
     var el = e.target;
-    if (!el.matches || !el.matches('textarea.t-rep, textarea.t-note, textarea.f-note, textarea.f-rep')) return;
+    if (!el.matches || !el.matches('textarea.t-rep, textarea.t-note, textarea.f-note, textarea.f-rep, textarea.lg-note, textarea.lg-site-note')) return;
     if (e.relatedTarget || Date.now() - geste < 500 || !document.hasFocus()) return;
     var deb = el.selectionStart, fin = el.selectionEnd, classe = el.className.split(' ')[0], id = el.dataset.id;
     setTimeout(function () {

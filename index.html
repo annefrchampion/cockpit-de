@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Cockpit Berlin</title>
-<meta name="description" content="Recherche d'emploi à Berlin. Offres, tri, candidatures, tâches.">
+<meta name="description" content="Emploi et logement à Berlin. Offres, candidatures, tâches, appartements.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600&family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="app.css?v=20261215">
+<link rel="stylesheet" href="app.css?v=20261215b">
+<link rel="stylesheet" href="logement.css?v=20261215b">
 </head>
 <body>
 <div class="app">
@@ -52,6 +53,10 @@
   <button data-vue="offres" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 10h18M9 4v16"/></svg>
     Offres
+  </button>
+  <button data-vue="logement" aria-pressed="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M10 20v-5.5h4V20"/></svg>
+    <span class="long">Appartements</span><span class="court">Apparts</span><span class="pastille" id="n-logement" hidden>0</span>
   </button>
   <button data-vue="commandes" aria-pressed="false">
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17l6-5-6-5M12 19h8"/></svg>
@@ -145,6 +150,8 @@
     </div>
   </section>
 
+  <section id="vue-logement" class="vue" hidden></section>
+
   <section id="vue-commandes" class="vue" hidden>
     <p class="cmd-intro">Le moteur tourne seul : scan complet chaque jour a 7h, veille Business France a 7h30, moteur chaque heure de 8h a 19h (il lit tes cases cochees et tes annotations), radar LinkedIn le lundi et le jeudi. Mise a jour 09/11/2026.</p>
 
@@ -162,6 +169,19 @@
         <tr><td class="geste"><b>Tache annotee</b> (« Ta reponse pour Claude »)</td><td>Claude lit avant d agir et repond dans la tache. Cocher ET annoter = il applique la modification puis agit.</td><td class="ou">Taches</td></tr>
         <tr><td class="geste"><b>Tache creee</b> (« + tache »)</td><td>Claude la lit comme une consigne : si c est pour lui (postuler, relancer, ecrire, modifier le CV), il le fait et repond dans la tache ; si c est personnel, il n y touche pas.</td><td class="ou">Taches</td></tr>
         <tr><td class="geste"><b>Offre ajoutee a la main</b> (« + Ajouter une offre »)</td><td>Interessant d office : Claude lit l annonce et prepare le dossier.</td><td class="ou">Offres, puis Taches</td></tr>
+      </tbody></table></div>
+    </div>
+
+    <div class="cmd-section">
+      <h3>L’espace Appartements : ce que chaque geste déclenche</h3>
+      <p>Le scan des logements lit les plateformes plusieurs fois par jour et prévient sur Telegram. Ensuite, c’est comme pour les offres : tu touches, la suite se prépare. Aucun message ne part vers un bailleur, aucun compte n’est créé, rien n’est réservé ni payé sans toi.</p>
+      <div class="cmd-wrap"><table class="cmd-table"><thead><tr><th>Ton geste</th><th>Ce que ça déclenche</th><th>Où tu le vois</th></tr></thead><tbody>
+        <tr><td class="geste"><b>Cœur</b></td><td>Claude relit l’annonce au passage suivant : encore en ligne, prix total, Anmeldung, signaux d’arnaque, message adapté.</td><td class="ou">Notes de l’annonce</td></tr>
+        <tr><td class="geste"><b>Note</b> sur une annonce ou un site</td><td>Claude la lit comme une consigne ou une question et répond au même endroit.</td><td class="ou">Puce « Claude t’a répondu »</td></tr>
+        <tr><td class="geste"><b>Contacté</b></td><td>Sans nouvelles au bout de 2 jours, la relance s’affiche, prête à copier.</td><td class="ou">Onglet Suivi</td></tr>
+        <tr><td class="geste"><b>Visite</b> avec sa date</td><td>Une tâche à cette date ; Claude prépare le trajet et les questions à poser.</td><td class="ou">Onglet Dossier</td></tr>
+        <tr><td class="geste"><b>Réservé</b></td><td>Claude pose les démarches d’arrivée.</td><td class="ou">Onglet Dossier</td></tr>
+        <tr><td class="geste"><b>+ Ajouter une annonce</b></td><td>Pour les sites que le scan ne lit pas : Claude lit le lien et remplit la carte.</td><td class="ou">Onglet Suivi</td></tr>
       </tbody></table></div>
     </div>
 
@@ -226,6 +246,8 @@
   </section>
 </main>
 
+<dialog class="lg-fiche" id="lg-fiche" aria-label="Une annonce"><div id="lg-f"></div></dialog>
+
 <footer>
   Berlin et tout ce qui tient en 45 minutes de trajet, plus le télétravail depuis l'Allemagne. Le V.I.E. passe toujours en premier. Une annonce entièrement en allemand est écartée, sauf un V.I.E. En droit allemand une annonce muette sur la durée est un CDI. Tes candidatures déjà parties dans d'autres villes restent suivies (filtre « Ailleurs »).<br>
   <span id="pied-sync"></span>
@@ -234,6 +256,7 @@
 </div>
 <div class="flash" id="flash"></div>
 <script src="config.js?v=20261110"></script>
-<script src="app.js?v=20261215"></script>
+<script src="app.js?v=20261215b"></script>
+<script src="logement.js?v=20261215b"></script>
 </body>
 </html>

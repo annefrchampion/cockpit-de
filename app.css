@@ -541,3 +541,4 @@ details.t-finies .tache{opacity:.8}
 
 /* 15/12 : une seule personne active (meta.profils) : le choix « Je suis » et les filtres de personne disparaissent */
 .solo .qui-choix{display:none!important}
+.solo header.top{flex-wrap:nowrap}
