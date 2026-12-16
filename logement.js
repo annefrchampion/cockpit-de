@@ -220,13 +220,12 @@ function squelette() {
     + '<select data-lgf="trajet" aria-label="Trajet maximum">' + opt([[0, 'Tous les trajets'], [15, '15 min max'], [20, '20 min max'], [30, '30 min max'], [40, '40 min max']], E.trajet) + '</select>'
     + '<label class="lg-coche"><input type="checkbox" data-lgf="anm"' + (E.anm ? ' checked' : '') + '>Anmeldung possible</label>'
     + '<label class="lg-coche"><input type="checkbox" data-lgf="neuf"' + (E.neuf ? ' checked' : '') + '>Nouvelles</label>'
-    + '<select data-lgf="tri" aria-label="Ordre">' + opt(Object.entries(TRIS), E.tri) + '</select>'
-    + '<input type="search" id="lg-q" placeholder="Quartier, rue, site, note…" autocomplete="off"></div>'
+    + '<select data-lgf="tri" aria-label="Ordre">' + opt(Object.entries(TRIS), E.tri) + '</select></div>'
     + '<form class="ajout-form" id="lg-ajout" hidden><input name="url" type="url" placeholder="Lien de l’annonce *" required autocomplete="off"><input name="titre" placeholder="Titre ou rue (facultatif)" autocomplete="off">'
     + '<select name="type"><option value="A">Meublé</option><option value="B">Bail classique</option></select>'
     + '<p class="ajout-aide">Pour les sites que le scan ne lit pas (ImmoScout24, WG-Gesucht, Facebook…). Claude lit l’annonce au prochain passage, remplit la carte et te répond dans les notes. S’il ne peut pas l’ouvrir, il te demande d’y coller le texte.</p>'
     + '<div class="ajout-actions"><button class="btn plein" type="submit">Ajouter aux favoris</button><button class="btn" type="button" data-lg="ajout">Annuler</button></div></form>'
-    + '<div class="lg-compte"><p id="lg-compte"></p><button class="btn mini" data-lg="ajout">+ Ajouter une annonce</button></div><div class="lg-grille" id="lg-grille"></div><div class="vide grand" id="lg-rien" hidden><button class="btn" data-lg="vider">Retirer les filtres</button></div></div>'
+    + '<div class="lg-compte"><p id="lg-compte"></p><input type="search" id="lg-q" placeholder="Quartier, rue, note…" autocomplete="off"><button class="btn" data-lg="ajout">+ Ajouter une annonce</button></div><div class="lg-grille" id="lg-grille"></div><div class="vide grand" id="lg-rien" hidden><button class="btn" data-lg="vider">Retirer les filtres</button></div></div>'
     + '<div id="lg-carte" hidden><div class="lg-ville" id="lg-ville"></div><p class="lg-legende" id="lg-legende"></p></div>'
     + '<div id="lg-suivi" hidden></div><div id="lg-sites" hidden></div><div id="lg-dossier" hidden></div>';
 }
