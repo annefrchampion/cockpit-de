@@ -24,13 +24,13 @@ const SUITE = { 'À voir': 'Rien ne part tant que tu n’as pas choisi. Une note
   'Refusé': 'Logement pris ou refus. Rien de plus.', 'Écarté': 'Elle quitte la liste. Le motif reste dans les notes.' };
 ETAPES.forEach((e) => { SUITE[e.st] = e.suite; });
 const MOTIFS = ['trop loin', 'trop cher', 'trop petit', 'dates', 'louche'];
-const TRIS = { note: 'Les mieux notées', recent: 'Les plus récentes', prix: 'Les moins chères', trajet: 'Les plus proches du bureau', surface: 'Les plus grandes' };
+const TRIS = { note: 'Les mieux notées', recent: 'Les plus récentes', prix: 'Les moins chères', trajet: 'Les plus proches', surface: 'Les plus grandes' };
 const COEUR = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-9.3-9.2C1.4 7.9 3.4 4.5 6.9 4.5c2.1 0 3.9 1.1 5.1 3 1.2-1.9 3-3 5.1-3 3.5 0 5.5 3.4 4.2 6.8-1.8 4.6-9.3 9.2-9.3 9.2z"/></svg>';
 const MAISON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11L12 4l8.5 7M6 9.5V20h12V9.5M10 20v-5.5h4V20"/></svg>';
 
 const VU = 'ck-lg-visite', AVANT = CK.lsGet(VU, '');   // dernière visite de l'espace sur cet appareil : ce qui est arrivé depuis est « nouveau »
 const LUES = CK.lsGet('ck-lg-lues', {});
-const E = Object.assign({ sous: 'annonces', type: 'A', max: 0, trajet: 0, anm: false, neuf: false, tri: 'note', sites: 'main' }, CK.lsGet('ck-lg-ui', {}), { neuf: false });
+const E = Object.assign({ sous: 'annonces', type: 'A', max: 0, trajet: 0, anm: false, neuf: false, tri: 'note', sites: 'main' }, CK.lsGet('ck-lg-ui', {}), { neuf: false, site: '' });
 let D = null, version = '', etat = 'attente', A = [], par = {}, ouverte = null, ordre = [], langue = 'de', q = '', ville = null, reperes = {};
 
 // ------------------------------------------------------------------ données
@@ -110,6 +110,7 @@ function puces(a) {
   if (a.an === 'oui') c += '<span class="chip ok" title="Enregistrement à la mairie possible à cette adresse">Anmeldung possible</span>';
   else if (a.an === 'non') c += '<span class="chip urgent">pas d’Anmeldung</span>';
   else if (a.r === 'A' && !a.man) c += '<span class="chip relance" title="À demander par écrit avant de payer">Anmeldung à demander</span>';
+  if (!a.m2 && !a.man) c += '<span class="chip relance" title="L’annonce ne donne pas la surface">surface à demander</span>';
   if (a.p && a.p < 2) c += '<span class="chip relance" title="' + String(a.p).replace('.', ',') + ' pièce : vérifier que la chambre est séparée">' + (a.p < 1.5 ? 'une seule pièce' : 'chambre séparée à vérifier') + '</span>';
   if (a.hb) c += '<span class="chip relance">hors de Berlin</span>';
   if (a.sc === 'oui') c += '<span class="chip relance">SCHUFA demandée</span>';
@@ -191,6 +192,7 @@ function passe(a) {
   if (E.max && !(montant(a) <= E.max)) return false;
   if (E.trajet && !(a.tr <= E.trajet)) return false;
   if (E.anm && a.an !== 'oui') return false;
+  if (E.site && a.s !== E.site) return false;
   if (E.neuf && !neuve(a)) return false;
   return !q || [a.t, a.q, a.rue, a.s, a.cp, a.nt, a.b].join(' ').toLowerCase().includes(q.toLowerCase());
 }
@@ -201,7 +203,10 @@ const ORDRE = {
   trajet: (a, b) => (a.tr || 999) - (b.tr || 999) || (b.n || 0) - (a.n || 0),
   surface: (a, b) => (b.m2 || 0) - (a.m2 || 0),
 };
-const visibles = () => A.filter(passe).sort(ORDRE[E.tri] || ORDRE.note);
+// « Les mieux notées » mélange les plateformes : chaque annonce de plus d'un même site recule de deux points. Sans cela un seul site remplit
+// l'écran (Anne, 16/12 : « je vois beaucoup d'offres d'un seul site »). Les autres ordres et le filtre par site restent exacts.
+function melanger(l) { const n = {}; return l.map((a) => [(a.n || 0) - 2 * (n[a.s] = (n[a.s] || 0) + 1), a]).sort((x, y) => y[0] - x[0]).map((x) => x[1]); }
+function visibles() { const l = A.filter(passe).sort(ORDRE[E.tri] || ORDRE.note); return E.tri === 'note' && !E.site ? melanger(l) : l; }
 
 function squelette() {
   if (ville) { ville.remove(); ville = null; reperes = {}; }
@@ -210,6 +215,7 @@ function squelette() {
     + '<div class="lg-onglets" role="tablist" id="lg-onglets"></div>'
     + '<div id="lg-annonces"><div class="lg-faire" id="lg-faire"></div>'
     + '<div class="lg-filtres"><div class="seg" id="lg-type"></div>'
+    + '<select data-lgf="site" id="lg-site" aria-label="Plateforme"></select>'
     + '<select data-lgf="max" aria-label="Loyer maximum">' + opt([[0, 'Tous les prix'], [900, '900 € max'], [1100, '1 100 € max'], [1300, '1 300 € max'], [1500, '1 500 € max']], E.max) + '</select>'
     + '<select data-lgf="trajet" aria-label="Trajet maximum">' + opt([[0, 'Tous les trajets'], [15, '15 min max'], [20, '20 min max'], [30, '30 min max'], [40, '40 min max']], E.trajet) + '</select>'
     + '<label class="lg-coche"><input type="checkbox" data-lgf="anm"' + (E.anm ? ' checked' : '') + '>Anmeldung possible</label>'
@@ -262,8 +268,13 @@ function vueAnnonces() {
   const n = (t) => A.filter((a) => !FINIES.includes(a.st) && !a.fin && (t === 'tous' || a.r === t)).length;
   $('lg-type').innerHTML = [['A', 'Meublé'], ['B', 'Bail classique'], ['tous', 'Tout']].map((t) => '<button data-lg="type" data-vers="' + t[0] + '" aria-pressed="' + (E.type === t[0]) + '">' + t[1] + ' <span class="mono">' + n(t[0]) + '</span></button>').join('');
   $('lg-faire').innerHTML = aFaire();
+  const par = {};
+  A.forEach((a) => { if (!FINIES.includes(a.st) && !a.fin && (E.type === 'tous' || a.r === E.type)) par[a.s] = (par[a.s] || 0) + 1; });
+  if (E.site && !par[E.site]) E.site = '';
+  const noms = Object.keys(par).sort((x, y) => par[y] - par[x]), z = $('lg-site'), h = '<option value="">Tous les sites (' + noms.length + ')</option>' + noms.map((s) => '<option value="' + esc(s) + '"' + (E.site === s ? ' selected' : '') + '>' + esc(s) + ' (' + par[s] + ')</option>').join('');
+  if (z.plan !== h && document.activeElement !== z) { z.innerHTML = h; z.plan = h; }
   const l = visibles(), c = (prive().criteres || {})[E.type];
-  $('lg-compte').textContent = !D ? '' : (l.length ? CK.pluriel(l.length, 'annonce') : 'Aucune annonce avec ces filtres.') + (c && l.length ? '. Critères : ' + c : '');
+  $('lg-compte').textContent = !D ? '' : (l.length ? CK.pluriel(l.length, 'annonce') + ', de ' + CK.pluriel(new Set(l.map((a) => a.s)).size, 'plateforme') : 'Aucune annonce avec ces filtres.') + (c && l.length ? '. Critères : ' + c : '');
   poser($('lg-grille'), l);
   $('lg-rien').hidden = !D || !!l.length;
 }
@@ -419,7 +430,7 @@ const GESTES = {
   onglet: (e) => { E.sous = e.dataset.vers; },
   type: (e) => { E.type = e.dataset.vers; },
   sites: (e) => { E.sites = e.dataset.vers; },
-  vider: () => { Object.assign(E, { max: 0, trajet: 0, anm: false, neuf: false }); q = ''; squelette(); },
+  vider: () => { Object.assign(E, { max: 0, trajet: 0, anm: false, neuf: false, site: '' }); q = ''; squelette(); },
   ajout: () => { const f = $('lg-ajout'); f.hidden = !f.hidden; if (!f.hidden) f.url.focus(); return true; },
   raccourci: (e) => {
     const v = e.dataset.vers;
@@ -455,7 +466,7 @@ document.addEventListener('click', (ev) => {
 });
 document.addEventListener('change', (ev) => {
   const t = ev.target;
-  if (t.dataset.lgf) { E[t.dataset.lgf] = t.type === 'checkbox' ? t.checked : t.dataset.lgf === 'tri' ? t.value : +t.value; CK.lsSet('ck-lg-ui', E); rendre(); }
+  if (t.dataset.lgf) { E[t.dataset.lgf] = t.type === 'checkbox' ? t.checked : /tri|site/.test(t.dataset.lgf) ? t.value : +t.value; CK.lsSet('ck-lg-ui', E); rendre(); }
   if (t.classList.contains('lg-site-st')) siteDecider(t.closest('[data-id]').dataset.id, { st: t.value });
 });
 document.addEventListener('input', (ev) => {
