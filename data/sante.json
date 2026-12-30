@@ -1,42 +1,59 @@
 {
- "date": "2026-12-30 13:18:10",
- "total": 48,
- "ok": 44,
- "utiles": 17,
+ "date": "2026-12-30 14:55:01",
+ "total": 72,
+ "ok": 69,
+ "utiles": 19,
  "inutiles": [
   "ATS lever Anne",
   "ATS softgarden Anne",
   "Arbeitsagentur Anne",
+  "CCFA Jobboerse Anne",
   "Engagement Jeunes Anne",
+  "Site carriere 50Hertz Anne",
   "Site carriere Allianz Anne",
   "Site carriere Alstom Anne",
+  "Site carriere BVG Anne",
+  "Site carriere Berlin-Chemie Anne",
   "Site carriere Bosch Anne",
+  "Site carriere DHL Anne",
+  "Site carriere Daimler Truck Anne",
+  "Site carriere Deutsche Bahn Anne",
   "Site carriere Diehl Anne",
   "Site carriere ENGIE Anne",
   "Site carriere Hensoldt Anne",
   "Site carriere KNDS Anne",
+  "Site carriere Kuehne+Nagel Anne",
+  "Site carriere Mercedes-Benz Anne",
   "Site carriere Munich Re Anne",
   "Site carriere Nordex Anne",
+  "Site carriere Otis Anne",
+  "Site carriere Procter & Gamble Anne",
   "Site carriere Rheinmetall Anne",
+  "Site carriere Rolls-Royce Anne",
   "Site carriere Safran Anne",
   "Site carriere Siemens Anne",
   "Site carriere Siemens Energy Anne",
+  "Site carriere Siemens Healthineers Anne",
   "Site carriere Societe Generale Anne",
+  "Site carriere Stadler Anne",
+  "Site carriere Takeda Anne",
   "Site carriere TotalEnergies Anne",
   "Site carriere Transdev Anne",
   "Site carriere UniCredit Anne",
+  "Site carriere Zalando Anne",
+  "Workday Air Liquide Anne",
   "Workday Airbus Anne",
+  "Workday GE Vernova Anne",
+  "Workday Hitachi (Energy, Rail) Anne",
   "Workday MBDA Anne",
+  "Workday Michelin (Euromaster) Anne",
+  "Workday Mondelez Anne",
+  "Workday Pfizer Anne",
+  "Workday Sanofi Anne",
   "Workday Thales Anne",
   "Workday Valeo Anne"
  ],
  "pannes": [
-  {
-   "source": "CCFA Jobboerse",
-   "profil": "Anne",
-   "etat": "zero",
-   "detail": "0 vues, 1 requete(s)"
-  },
   {
    "source": "Site carriere Arval",
    "profil": "Anne",
@@ -60,17 +77,27 @@
   {
    "source": "ATS",
    "profil": "Anne",
-   "vues": 39279,
-   "retenues": 33,
+   "vues": 50002,
+   "retenues": 48,
    "duree_s": null,
    "etat": "ok",
-   "detail": "flux vivants {\"recruitee\":42,\"smartrecruiters\":49,\"greenhouse\":87,\"lever\":13,\"workday\":4,\"sitesCarriere\":17,\"dvinci\":126,\"join\":4005,\"softgarden\":47,\"successfactors\":59}",
-   "gardees": 83
+   "detail": "flux vivants {\"greenhouse\":88,\"ashby\":61,\"smartrecruiters\":23,\"recruitee\":42,\"lever\":13,\"workday\":11,\"sitesCarriere\":33,\"dvinci\":127,\"join\":4565,\"softgarden\":47,\"successfactors\":61}",
+   "gardees": 100
+  },
+  {
+   "source": "ATS ashby",
+   "profil": "Anne",
+   "vues": 61,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "ok",
+   "detail": "61 flux vivants",
+   "gardees": 11
   },
   {
    "source": "ATS dvinci",
    "profil": "Anne",
-   "vues": 126,
+   "vues": 127,
    "retenues": null,
    "duree_s": null,
    "etat": "partielle",
@@ -81,22 +108,22 @@
   {
    "source": "ATS greenhouse",
    "profil": "Anne",
-   "vues": 87,
+   "vues": 88,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "87 flux vivants",
+   "detail": "88 flux vivants",
    "gardees": 22
   },
   {
    "source": "ATS join",
    "profil": "Anne",
-   "vues": 4005,
+   "vues": 4565,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "4005 flux vivants",
-   "gardees": 53
+   "detail": "4565 flux vivants",
+   "gardees": 56
   },
   {
    "source": "ATS lever",
@@ -121,12 +148,12 @@
   {
    "source": "ATS smartrecruiters",
    "profil": "Anne",
-   "vues": 49,
+   "vues": 23,
    "retenues": null,
    "duree_s": null,
    "etat": "ok",
-   "detail": "49 flux vivants",
-   "gardees": 3
+   "detail": "23 flux vivants",
+   "gardees": 5
   },
   {
    "source": "ATS softgarden",
@@ -141,12 +168,12 @@
   {
    "source": "ATS successfactors",
    "profil": "Anne",
-   "vues": 59,
+   "vues": 61,
    "retenues": null,
    "duree_s": null,
    "etat": "partielle",
-   "detail": "1 muets sur 69 : Bayer",
-   "muets": "1 muets sur 69 : Bayer",
+   "detail": "1 muets sur 71 : Bayer",
+   "muets": "1 muets sur 71 : Bayer",
    "gardees": 3
   },
   {
@@ -183,7 +210,7 @@
    "source": "Arbeitsagentur",
    "profil": "Anne",
    "vues": 172,
-   "retenues": 95,
+   "retenues": 96,
    "duree_s": 8,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (172 vues)",
@@ -204,7 +231,7 @@
    "profil": "Anne",
    "vues": 65,
    "retenues": 2,
-   "duree_s": 2,
+   "duree_s": 1,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 1
@@ -222,11 +249,11 @@
   {
    "source": "CCFA Jobboerse",
    "profil": "Anne",
-   "vues": 0,
+   "vues": 15,
    "retenues": 0,
-   "duree_s": 12,
-   "etat": "zero",
-   "detail": "0 vues, 1 requete(s)",
+   "duree_s": 4,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (15 vues)",
    "gardees": 0
   },
   {
@@ -234,7 +261,7 @@
    "profil": "Anne",
    "vues": 300,
    "retenues": 2,
-   "duree_s": 53,
+   "duree_s": 52,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 1
@@ -264,7 +291,7 @@
    "profil": "Anne",
    "vues": 63,
    "retenues": 2,
-   "duree_s": 40,
+   "duree_s": 39,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (63 vues)",
    "gardees": 0
@@ -283,7 +310,7 @@
    "source": "HeyJobs",
    "profil": "Anne",
    "vues": 1680,
-   "retenues": 159,
+   "retenues": 164,
    "duree_s": 70,
    "etat": "ok",
    "detail": "26 requete(s)",
@@ -332,12 +359,12 @@
   {
    "source": "LinkedIn",
    "profil": "Anne",
-   "vues": 240,
-   "retenues": 81,
-   "duree_s": 403,
+   "vues": 220,
+   "retenues": 78,
+   "duree_s": 550,
    "etat": "ok",
    "detail": "8 requete(s)",
-   "gardees": 9
+   "gardees": 11
   },
   {
    "source": "LinkedIn V.I.E.",
@@ -353,7 +380,7 @@
    "source": "LinkedIn alertes Achats",
    "profil": "Anne",
    "vues": 25,
-   "retenues": 9,
+   "retenues": 11,
    "duree_s": 1,
    "etat": "ok",
    "detail": "1 requete(s)",
@@ -372,11 +399,11 @@
   {
    "source": "Personio",
    "profil": "Anne",
-   "vues": 1936,
+   "vues": 2284,
    "retenues": 2,
    "duree_s": null,
    "etat": "ok",
-   "detail": "0 flux vivants",
+   "detail": "145 flux vivants",
    "gardees": 4
   },
   {
@@ -400,13 +427,23 @@
    "gardees": 0
   },
   {
-   "source": "Site carriere Allianz",
+   "source": "Site carriere 50Hertz",
    "profil": "Anne",
-   "vues": 199,
+   "vues": 108,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (199 vues)",
+   "detail": "0 offre gardee sur 5 scans (108 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Allianz",
+   "profil": "Anne",
+   "vues": 200,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (200 vues)",
    "gardees": 0
   },
   {
@@ -418,6 +455,16 @@
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (24 vues)",
    "gardees": 0
+  },
+  {
+   "source": "Site carriere Amazon",
+   "profil": "Anne",
+   "vues": 637,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "ok",
+   "detail": "",
+   "gardees": 1
   },
   {
    "source": "Site carriere Arval",
@@ -440,6 +487,26 @@
    "gardees": 0
   },
   {
+   "source": "Site carriere BVG",
+   "profil": "Anne",
+   "vues": 33,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (33 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Berlin-Chemie",
+   "profil": "Anne",
+   "vues": 24,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (24 vues)",
+   "gardees": 0
+  },
+  {
    "source": "Site carriere Bosch",
    "profil": "Anne",
    "vues": 834,
@@ -447,6 +514,36 @@
    "duree_s": null,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (834 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere DHL",
+   "profil": "Anne",
+   "vues": 3045,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (3045 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Daimler Truck",
+   "profil": "Anne",
+   "vues": 269,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (269 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Deutsche Bahn",
+   "profil": "Anne",
+   "vues": 319,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (319 vues)",
    "gardees": 0
   },
   {
@@ -482,21 +579,41 @@
   {
    "source": "Site carriere KNDS",
    "profil": "Anne",
-   "vues": 270,
+   "vues": 266,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (270 vues)",
+   "detail": "0 offre gardee sur 5 scans (266 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Kuehne+Nagel",
+   "profil": "Anne",
+   "vues": 277,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (277 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Mercedes-Benz",
+   "profil": "Anne",
+   "vues": 1484,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (1484 vues)",
    "gardees": 0
   },
   {
    "source": "Site carriere Munich Re",
    "profil": "Anne",
-   "vues": 1436,
+   "vues": 1435,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (1436 vues)",
+   "detail": "0 offre gardee sur 5 scans (1435 vues)",
    "gardees": 0
   },
   {
@@ -510,6 +627,26 @@
    "gardees": 0
   },
   {
+   "source": "Site carriere Otis",
+   "profil": "Anne",
+   "vues": 55,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (55 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Procter & Gamble",
+   "profil": "Anne",
+   "vues": 9,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (9 vues)",
+   "gardees": 0
+  },
+  {
    "source": "Site carriere Rheinmetall",
    "profil": "Anne",
    "vues": 1098,
@@ -517,6 +654,16 @@
    "duree_s": null,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (1098 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Rolls-Royce",
+   "profil": "Anne",
+   "vues": 174,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (174 vues)",
    "gardees": 0
   },
   {
@@ -560,6 +707,16 @@
    "gardees": 0
   },
   {
+   "source": "Site carriere Siemens Healthineers",
+   "profil": "Anne",
+   "vues": 111,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (111 vues)",
+   "gardees": 0
+  },
+  {
    "source": "Site carriere Societe Generale",
    "profil": "Anne",
    "vues": 34,
@@ -567,6 +724,26 @@
    "duree_s": null,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (34 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Stadler",
+   "profil": "Anne",
+   "vues": 100,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (100 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Site carriere Takeda",
+   "profil": "Anne",
+   "vues": 66,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (66 vues)",
    "gardees": 0
   },
   {
@@ -600,14 +777,24 @@
    "gardees": 0
   },
   {
+   "source": "Site carriere Zalando",
+   "profil": "Anne",
+   "vues": 148,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (148 vues)",
+   "gardees": 0
+  },
+  {
    "source": "StepStone",
    "profil": "Anne",
    "vues": 650,
    "retenues": 127,
-   "duree_s": 329,
+   "duree_s": 281,
    "etat": "ok",
    "detail": "26 requete(s)",
-   "gardees": 9
+   "gardees": 10
   },
   {
    "source": "Welcome to the Jungle",
@@ -617,7 +804,7 @@
    "duree_s": 5,
    "etat": "ok",
    "detail": "1 requete(s)",
-   "gardees": 23
+   "gardees": 24
   },
   {
    "source": "WorkSmart",
@@ -630,13 +817,43 @@
    "gardees": 0
   },
   {
-   "source": "Workday Airbus",
+   "source": "Workday Air Liquide",
    "profil": "Anne",
-   "vues": 485,
+   "vues": 64,
    "retenues": null,
    "duree_s": null,
    "etat": "inutile",
-   "detail": "0 offre gardee sur 5 scans (485 vues)",
+   "detail": "0 offre gardee sur 5 scans (64 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday Airbus",
+   "profil": "Anne",
+   "vues": 486,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (486 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday GE Vernova",
+   "profil": "Anne",
+   "vues": 36,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (36 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday Hitachi (Energy, Rail)",
+   "profil": "Anne",
+   "vues": 195,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (195 vues)",
    "gardees": 0
   },
   {
@@ -647,6 +864,46 @@
    "duree_s": null,
    "etat": "inutile",
    "detail": "0 offre gardee sur 5 scans (177 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday Michelin (Euromaster)",
+   "profil": "Anne",
+   "vues": 182,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (182 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday Mondelez",
+   "profil": "Anne",
+   "vues": 30,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (30 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday Pfizer",
+   "profil": "Anne",
+   "vues": 20,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (20 vues)",
+   "gardees": 0
+  },
+  {
+   "source": "Workday Sanofi",
+   "profil": "Anne",
+   "vues": 56,
+   "retenues": null,
+   "duree_s": null,
+   "etat": "inutile",
+   "detail": "0 offre gardee sur 5 scans (56 vues)",
    "gardees": 0
   },
   {
@@ -674,7 +931,7 @@
    "profil": "Anne",
    "vues": 530,
    "retenues": 146,
-   "duree_s": 197,
+   "duree_s": 150,
    "etat": "ok",
    "detail": "26 requete(s)",
    "gardees": 0
@@ -684,7 +941,7 @@
    "profil": "Anne",
    "vues": 199,
    "retenues": 0,
-   "duree_s": 49,
+   "duree_s": 51,
    "etat": "ok",
    "detail": "1 requete(s)",
    "gardees": 1
