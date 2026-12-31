@@ -542,3 +542,12 @@ details.t-finies .tache{opacity:.8}
 /* 15/12 : une seule personne active (meta.profils) : le choix « Je suis » et les filtres de personne disparaissent */
 .solo .qui-choix{display:none!important}
 .solo header.top{flex-wrap:nowrap}
+
+/* 31/12 : onglet To-do (rendreTodo dans app.js) */
+.todo-item{padding:4px 0;border-bottom:1px solid var(--line)}
+.todo-item:last-child{border-bottom:none}
+.todo-tete{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin-top:8px}
+.todo-n{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 7px;border-radius:13px;background:var(--anne-bg);color:var(--anne);font:700 12.5px "IBM Plex Mono",monospace}
+.todo-item.fini .todo-n{background:var(--ok-bg);color:var(--ok)}
+.todo-titre{font-weight:700;font-size:14px}
+.todo-item .tache{border-bottom:none;padding-top:6px}

@@ -463,7 +463,7 @@ function rafraichir(essai) {
     var empreinte = JSON.stringify([res.statuts, res.taches, res.blocs]), change = empreinte !== derniereFeuille;
     derniereFeuille = empreinte;
     (res.blocs || []).forEach(function (b) {
-      if (['journal', 'linkedin', 'prives', 'logement'].indexOf(b.id) === -1) return;
+      if (['journal', 'linkedin', 'prives', 'logement', 'todo'].indexOf(b.id) === -1) return;  // 31/12 : todo = VIE\TODO.json (todo.py publier)
       try { DATA[b.id] = JSON.parse(b.valeur); } catch (e) {}
     });
     var s = {}, t = {};
@@ -731,9 +731,11 @@ function enRetard(t) { var j = jourEcheance(t); return tacheActive(t) && j !== n
 function bientot(t) { var j = jourEcheance(t); return tacheActive(t) && j !== null && j >= 0 && j <= 7; }
 function horsLogement(t) { return t.cat !== 'logement'; }  // 15/12 : elles ont leur place dans l'espace Appartements, résumées dans Aujourd'hui
 
-function carteTache(t) {
-  var j = jourEcheance(t), fini = !tacheActive(t);
-  var chips = '<span class="chip cat">' + esc(LIB_CAT[t.cat] || t.cat) + '</span>';
+function carteTache(t, ctx) {
+  var j = jourEcheance(t), fini = !tacheActive(t), nTodo = TODO_POS[t.id];
+  // 31/12 : dans l'onglet To-do le numero est dans l'en-tete de l'item ; ailleurs, une tache de la to-do dit son numero.
+  var chips = t.cat === 'todo' ? '' : '<span class="chip cat">' + esc(LIB_CAT[t.cat] || t.cat) + '</span>';
+  if (nTodo && ctx !== 'todo') chips += '<span class="chip cat">To-do, point ' + nTodo + '</span>';
   if (t.date) {
     var cls = j === null ? '' : (j < 0 ? ' urgent' : (j <= 7 ? ' relance' : ''));
     var lib = j === null ? esc(t.date) : (j < 0 ? 'en retard de ' + (-j) + ' j' : (j === 0 ? 'aujourd hui' : 'J-' + j));
@@ -745,7 +747,8 @@ function carteTache(t) {
     // Texte du moteur en lecture seule, fil des blocs, puis le champ de reponse pour Claude.
     var fil = filNotes(t.notes, 't-rep', t.id, 'Ta reponse pour Claude : modification, question, consigne. Il la lit avant d agir.');
     chips += fil.chip;
-    corps = fil.html + '<div class="t-aide">' + (t.cat === 'logement' ? 'Cocher = fait. Ce que tu écris ici, Claude le lit et y répond au prochain passage (chaque heure, 8h-19h).'
+    corps = fil.html + '<div class="t-aide">' + (t.cat === 'todo' ? 'Cocher = c\'est fait : Claude le lit et met la to-do à jour au prochain passage (chaque heure, 8h-19h). Écris ici pour en discuter, il te répond dans la tâche.'
+      : t.cat === 'logement' ? 'Cocher = fait. Ce que tu écris ici, Claude le lit et y répond au prochain passage (chaque heure, 8h-19h).'
       : 'Cocher = Claude agit au prochain passage (chaque heure, 8h-19h). Ecris ici d abord s il y a quelque chose a changer.') + '</div>';
   } else {
     corps = '<textarea class="t-note" data-id="' + esc(t.id) + '" placeholder="note, avancement, ce que l autre doit savoir...">' + esc(t.notes || '') + '</textarea>';
@@ -801,6 +804,51 @@ function rendreTaches() {
       + '<button class="btn mini" id="t-archives">' + (archivesOuvertes ? 'masquer' : 'voir') + '</button></div>'
       + (archivesOuvertes ? archives.map(carteTache).join('') : '') + '</section>';
   }
+  zone.innerHTML = html;
+}
+
+// ------------------------------------------------------------------ to-do
+// 31/12 (Anne : « mets TOUTE CETTE TO DO dans un onglet sur le cockpit [...] quand je coche quelque chose ou que je mets une
+// annotation, hop tu lis et tu mets à jour ») : sections, numeros et ordre viennent du bloc prive « todo » de la feuille
+// (VIE\TODO.json, todo.py publier). Chaque item renvoie a une ou plusieurs taches : les siennes (todo-NN, categorie todo) ou des
+// taches deja la, sans doublon. Coches et annotations : moteur.py (branches todo et annotation), PROMPT_MOTEUR.md section todo.
+var TODO_POS = {};
+function posTodo() {
+  var p = {};
+  ((DATA.todo && DATA.todo.sections) || []).forEach(function (s) {
+    (s.items || []).forEach(function (it) { (it.taches || []).forEach(function (id) { p[id] = it.n; }); });
+  });
+  return p;
+}
+function rendreTodo() {
+  var zone = $('vue-todo'), plan = DATA.todo;
+  if (!plan || !plan.sections) { zone.innerHTML = '<div class="vide">La to-do vit dans la feuille, derrière la clé du cockpit : elle s affiche dès que la feuille est lue.</div>'; return; }
+  var parId = {}, rangees = {};
+  TACHES.forEach(function (t) { parId[t.id] = t; });
+  var html = '<p class="t-intro">' + esc(plan.intro || '') + '</p>';
+  plan.sections.forEach(function (s) {
+    var corps = '', ouverts = 0;
+    (s.items || []).forEach(function (it) {
+      var ts = (it.taches || []).map(function (id) { rangees[id] = 1; return parId[id]; }).filter(Boolean);
+      var actif = !ts.length || ts.some(tacheActive);
+      if (actif) ouverts++;
+      corps += '<div class="todo-item' + (actif ? '' : ' fini') + '"><div class="todo-tete"><span class="todo-n">' + esc(it.n) + '</span>'
+        + (ts.length > 1 ? '<span class="todo-titre">' + esc(it.titre) + '</span>' : '')
+        + (it.qui ? '<span class="chip">' + esc(it.qui) + '</span>' : '') + '</div>'
+        + (ts.length ? ts.map(function (t) { return carteTache(t, 'todo'); }).join('') : '<div class="vide">' + esc(it.titre) + ' : tâche pas encore dans la feuille.</div>')
+        + '</div>';
+    });
+    html += '<section class="grp"><div class="grp-head"><span class="grp-nom">' + esc(s.lettre + '. ' + s.titre) + '</span>'
+      + '<span class="grp-n">' + ouverts + ' ouvert' + (ouverts > 1 ? 's' : '') + ' sur ' + (s.items || []).length + '</span></div>' + corps + '</section>';
+  });
+  // Une tache de categorie todo absente du plan : ajoutee par Anne (« + ajouter ») ; Claude la range au prochain passage.
+  var nouvelles = TACHES.filter(function (t) { return t.cat === 'todo' && !rangees[t.id]; });
+  html += '<section class="grp"><div class="grp-head"><span class="grp-nom">À ajouter à la to-do</span>'
+    + '<span class="grp-n">Claude la range dans la bonne section au prochain passage</span>'
+    + '<button class="btn mini t-ajout" data-cat="todo">+ ajouter</button></div>'
+    + '<form class="t-form" data-cat="todo" hidden><input type="text" name="texte" placeholder="Ce qu il faut ajouter" required>'
+    + '<input type="date" name="date"><button class="btn plein" type="submit">Ajouter</button></form>'
+    + (nouvelles.length ? nouvelles.map(function (t) { return carteTache(t, 'todo'); }).join('') : '<div class="vide">Rien en attente.</div>') + '</section>';
   zone.innerHTML = html;
 }
 
@@ -1104,18 +1152,24 @@ function rendre() {
   if (!chargeOK) return;
   if (champActif()) { renduEnAttente = true; majBandeau(); return; }
   renduEnAttente = false;
-  ['aujourdhui', 'trier', 'taches', 'offres', 'logement', 'commandes'].forEach(function (v) { $('vue-' + v).hidden = v !== vue; });
+  ['aujourdhui', 'todo', 'trier', 'taches', 'offres', 'logement', 'commandes'].forEach(function (v) { $('vue-' + v).hidden = v !== vue; });
   document.querySelectorAll('.nav button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.vue === vue ? 'true' : 'false'); });
   var nRetard = TACHES.filter(enRetard).filter(horsLogement).length, nProche = TACHES.filter(bientot).filter(horsLogement).length;
   var p = $('n-urgent');
   p.textContent = nRetard + nProche; p.hidden = !(nRetard + nProche); p.className = 'pastille' + (nRetard ? ' rouge' : '');
-  $('n-taches').textContent = TACHES.filter(tacheActive).length;
+  $('n-taches').textContent = TACHES.filter(tacheActive).filter(function (t) { return t.cat !== 'todo'; }).length;  // 31/12 : la to-do a son onglet
+  TODO_POS = posTodo();
+  var nTodo = ((DATA.todo && DATA.todo.sections) || []).reduce(function (n, s) {  // items encore ouverts
+    return n + (s.items || []).filter(function (it) { return (it.taches || []).some(function (id) { var x = tacheParId(id); return !x || tacheActive(x); }); }).length;
+  }, 0);
+  $('n-todo').textContent = nTodo;
   refleterFiltres();
   majScanMeta();
   rendreSources();
   sauverUI();
   if (window.LOGEMENT) window.LOGEMENT.rendre();
   rendreAujourdhui();
+  rendreTodo();
   rendreTrier();
   rendreTaches();
   rendreOffres();
